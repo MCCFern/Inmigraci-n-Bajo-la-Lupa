@@ -1,0 +1,5 @@
+measure_id,period,persons,pct_of_actual_pop_increase
+ine_emcr_net_external_migration,2022-2025,2608339.0,124.01433776962956
+eurostat_cnmigrat_with_stat_adj,2022-2025,2587246.0,123.01146412990146
+eurostat_natural_change_natgrow,2022-2025,-483990.0,-23.011464129901448
+eurostat_actual_pop_increase_grow,2022-2025,2103256.0,100.0

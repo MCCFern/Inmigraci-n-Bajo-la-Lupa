@@ -1,0 +1,29 @@
+[project]
+name = "spain-migration-growth"
+version = "0.1.0"
+description = "Empirical long-horizon analysis of immigration, demographics, and economic growth in Spain (Inmigración Bajo la Lupa)"
+readme = "README.md"
+requires-python = ">=3.13"
+dependencies = [
+    "matplotlib>=3.10.0",
+    "numpy>=2.2.0",
+    "pandas>=2.2.3",
+    "pyarrow>=19.0.0",
+    "requests>=2.32.3",
+    "scipy>=1.15.0",
+    "seaborn>=0.13.2",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8.3.0",
+    "ruff>=0.9.0",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py313"
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]

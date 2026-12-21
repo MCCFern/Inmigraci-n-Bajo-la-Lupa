@@ -1,0 +1,25 @@
+# Raw external data dumps (immutable; never commit heavy dumps to Git)
+data/raw/*
+!data/raw/.gitkeep
+
+# Processed datasets (reproducible via src/ingest/ scripts; keep small summaries if needed later)
+data/processed/*.parquet
+!data/processed/.gitkeep
+
+# Python & uv virtual environments / caches
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+*.egg-info/
+dist/
+build/
+
+# OS & IDE artifacts
+.DS_Store
+Thumbs.db
+*.swp
