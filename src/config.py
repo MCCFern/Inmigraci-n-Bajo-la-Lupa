@@ -102,6 +102,65 @@ EU_COUNTERFACTUAL_PEERS: dict[str, dict[str, str]] = {
     "PT": {"en": "Portugal", "es": "Portugal"},
 }
 
+# Canonical 17 Autonomous Communities (excluding Autonomous Cities Ceuta ES63 & Melilla ES64)
+# Used for balanced econometric panels where INE IPVA rents and EAES wages are published.
+SPAIN_17_CCAA_CODES: tuple[str, ...] = (
+    "ES11",
+    "ES12",
+    "ES13",
+    "ES21",
+    "ES22",
+    "ES23",
+    "ES24",
+    "ES30",
+    "ES41",
+    "ES42",
+    "ES43",
+    "ES51",
+    "ES52",
+    "ES53",
+    "ES61",
+    "ES62",
+    "ES70",
+)
+
+# Structural regional clusters for H8 typology and aggregation / Simpson's Paradox audits
+# Grouped by baseline productivity, industrial structure, tourism intensity, and aging profile.
+REGIONAL_CLUSTER_MAP: dict[str, str] = {
+    "ES30": "METRO_INDUSTRIAL_HUBS",
+    "ES51": "METRO_INDUSTRIAL_HUBS",
+    "ES21": "METRO_INDUSTRIAL_HUBS",
+    "ES22": "METRO_INDUSTRIAL_HUBS",
+    "ES24": "METRO_INDUSTRIAL_HUBS",
+    "ES53": "TOURISM_AGRO_COASTS_ISLANDS",
+    "ES70": "TOURISM_AGRO_COASTS_ISLANDS",
+    "ES52": "TOURISM_AGRO_COASTS_ISLANDS",
+    "ES62": "TOURISM_AGRO_COASTS_ISLANDS",
+    "ES61": "TOURISM_AGRO_COASTS_ISLANDS",
+    "ES11": "AGING_INTERIOR_NORTHWEST",
+    "ES12": "AGING_INTERIOR_NORTHWEST",
+    "ES13": "AGING_INTERIOR_NORTHWEST",
+    "ES23": "AGING_INTERIOR_NORTHWEST",
+    "ES41": "AGING_INTERIOR_NORTHWEST",
+    "ES42": "AGING_INTERIOR_NORTHWEST",
+    "ES43": "AGING_INTERIOR_NORTHWEST",
+}
+
+REGIONAL_CLUSTER_LABELS: dict[str, dict[str, str]] = {
+    "METRO_INDUSTRIAL_HUBS": {
+        "en": "Metro & Industrial Hubs",
+        "es": "Polos metropolitanos e industriales",
+    },
+    "TOURISM_AGRO_COASTS_ISLANDS": {
+        "en": "Tourism & Agro Coasts/Islands",
+        "es": "Costas e islas turísticas/agrícolas",
+    },
+    "AGING_INTERIOR_NORTHWEST": {
+        "en": "Aging Interior & Northwest",
+        "es": "Interior y noroeste envejecido",
+    },
+}
+
 # Canonical structural & methodological break markers for long-horizon charts/models
 STRUCTURAL_BREAKS: dict[str, dict[str, str | int]] = {
     "wave1_takeoff": {
