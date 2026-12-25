@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="container chapter-layout">
+  <aside class="toc-sidebar" aria-label="{{ ui.toc_title }}">
+    <div class="toc-title">{{ ui.toc_title }}</div>
+    <ul class="toc-list">
+      {% for item in toc %}
+      <li class="toc-lvl-{{ item.level }}"><a href="#{{ item.id }}">{{ item.text }}</a></li>
+      {% endfor %}
+    </ul>
+  </aside>
+
+  <article class="prose-shell chapter-article">
+    <div class="chapter-badge">{{ chapter_badge }}</div>
+    <div class="prose">
+      {{ body_html | safe }}
+    </div>
+
+    <nav class="chapter-pager" aria-label="Chapters">
+      {% if prev_link %}
+      <a class="pager-btn" href="./{{ prev_link.file }}">
+        <span class="pager-dir">← {{ ui.prev_label }}</span>
+        <span class="pager-title">{{ prev_link.title }}</span>
+      </a>
+      {% else %}
+      <span></span>
+      {% endif %}
+      {% if next_link %}
+      <a class="pager-btn pager-next" href="./{{ next_link.file }}">
+        <span class="pager-dir">{{ ui.next_label }} →</span>
+        <span class="pager-title">{{ next_link.title }}</span>
+      </a>
+      {% endif %}
+    </nav>
+  </article>
+</div>
+{% endblock %}

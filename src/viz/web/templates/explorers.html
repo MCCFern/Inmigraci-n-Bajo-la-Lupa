@@ -1,0 +1,215 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="hero hero-compact">
+  <div class="container">
+    <div class="eyebrow">{{ ui.lab_eyebrow }}</div>
+    <h1 class="hero-title">{{ ui.lab_page_title }}</h1>
+    <p class="hero-subtitle">{{ ui.lab_page_sub }}</p>
+    <div class="lab-jump">
+      <a href="#exp1">{{ ui.e1_short }}</a>
+      <a href="#exp2">{{ ui.e2_short }}</a>
+      <a href="#exp3">{{ ui.e3_short }}</a>
+      <a href="#exp4">{{ ui.e4_short }}</a>
+    </div>
+  </div>
+</section>
+
+<div class="container lab-stack">
+  <!-- Explorer 1: Macro Periodization & EU Counterfactuals -->
+  <section id="exp1" class="lab-card">
+    <div class="lab-head">
+      <span class="chapter-num">H0–H2</span>
+      <h2>{{ ui.e1_title }}</h2>
+      <p>{{ ui.e1_desc }}</p>
+    </div>
+    <div class="controls-bar">
+      <label class="ctrl">
+        <span>{{ ui.start_year }}</span>
+        <select id="e1-start"></select>
+      </label>
+      <label class="ctrl">
+        <span>{{ ui.end_year }}</span>
+        <select id="e1-end"></select>
+      </label>
+      <label class="ctrl">
+        <span>{{ ui.view_mode }}</span>
+        <select id="e1-mode">
+          <option value="decomp">{{ ui.mode_decomp }}</option>
+          <option value="index">{{ ui.mode_index }}</option>
+        </select>
+      </label>
+      <label class="ctrl" id="e1-metric-wrap" hidden>
+        <span>{{ ui.metric }}</span>
+        <select id="e1-metric">
+          <option value="gdp_pc">{{ ui.m_gdp_pc }}</option>
+          <option value="gdp_real">{{ ui.m_gdp_real }}</option>
+          <option value="gdp_hour">{{ ui.m_gdp_hour }}</option>
+          <option value="pop">{{ ui.m_pop }}</option>
+        </select>
+      </label>
+      <label class="ctrl ctrl-check">
+        <input type="checkbox" id="e1-pt-demo" />
+        <span>{{ ui.pt_demo_toggle }}</span>
+      </label>
+    </div>
+    <div class="peer-chips" id="e1-peers"></div>
+    <div id="e1-covid-warn" class="warn-banner" hidden>{{ ui.covid_warn }}</div>
+    <div id="chart-e1" class="echart-box"></div>
+    <p class="lab-note" id="e1-note"></p>
+  </section>
+
+  <!-- Explorer 2: Sectoral Shift-Share & Euro-Area Catch-Up -->
+  <section id="exp2" class="lab-card">
+    <div class="lab-head">
+      <span class="chapter-num">H5</span>
+      <h2>{{ ui.e2_title }}</h2>
+      <p>{{ ui.e2_desc }}</p>
+    </div>
+    <div class="controls-bar">
+      <label class="ctrl">
+        <span>{{ ui.estimator }}</span>
+        <select id="e2-method">
+          <option value="ANNUAL_PYP_CHAIN">{{ ui.est_pyp }}</option>
+          <option value="ENDPOINT_LASPEYRES">{{ ui.est_lasp }}</option>
+          <option value="SYMMETRIC_MIDPOINT">{{ ui.est_sym }}</option>
+        </select>
+      </label>
+      <label class="ctrl">
+        <span>{{ ui.window }}</span>
+        <select id="e2-window">
+          <option value="1998-2007 (Wave 1)">1998–2007 (Wave 1)</option>
+          <option value="2016-2025 (Wave 2 Full)">2016–2025 (Wave 2 Full)</option>
+          <option value="2019-2025 (Wave 2 Clean Base)" selected>2019–2025 (Clean Base)</option>
+        </select>
+      </label>
+    </div>
+    <div class="two-col-charts">
+      <div>
+        <h3 class="mini-title">{{ ui.e2_left_title }}</h3>
+        <div id="chart-e2a" class="echart-box echart-sm"></div>
+      </div>
+      <div>
+        <h3 class="mini-title">{{ ui.e2_right_title }}</h3>
+        <div id="chart-e2b" class="echart-box echart-sm"></div>
+      </div>
+    </div>
+    <div id="e2-catchup-box" class="info-banner"></div>
+  </section>
+
+  <!-- Explorer 3: Regional Housing, Lockdown & Modeled Lease Calculator -->
+  <section id="exp3" class="lab-card">
+    <div class="lab-head">
+      <span class="chapter-num">H8–H10</span>
+      <h2>{{ ui.e3_title }}</h2>
+      <p>{{ ui.e3_desc }}</p>
+    </div>
+    <div class="controls-bar">
+      <label class="ctrl ctrl-slider">
+        <span>{{ ui.rent_weight }}: <strong id="e3-weight-val">30%</strong></span>
+        <input type="range" id="e3-weight" min="15" max="50" step="5" value="30" />
+      </label>
+      <label class="ctrl">
+        <span>{{ ui.earnings_pct }}</span>
+        <select id="e3-measure">
+          <option value="P50" selected>P50 ({{ ui.median }})</option>
+          <option value="P10">P10 ({{ ui.bottom10 }})</option>
+          <option value="P25">P25</option>
+          <option value="MEAN">{{ ui.mean }}</option>
+        </select>
+      </label>
+      <label class="ctrl">
+        <span>{{ ui.sort_by }}</span>
+        <select id="e3-sort">
+          <option value="new">{{ ui.sort_new }}</option>
+          <option value="penalty">{{ ui.sort_penalty }}</option>
+        </select>
+      </label>
+    </div>
+    <div id="e3-wedge-box" class="info-banner"></div>
+    <div id="chart-e3a" class="echart-box echart-tall"></div>
+
+    <hr class="lab-divider" />
+    <div class="controls-bar">
+      <label class="ctrl">
+        <span>{{ ui.supply_metric }}</span>
+        <select id="e3-supply">
+          <option value="comp">{{ ui.sup_comp }}</option>
+          <option value="tx">{{ ui.sup_tx }}</option>
+        </select>
+      </label>
+      <label class="ctrl">
+        <span>{{ ui.coastal_window }}</span>
+        <select id="e3-coastal">
+          <option value="2019-2024">{{ ui.cw_headline }}</option>
+          <option value="2019-2020_LOCKDOWN">{{ ui.cw_lock }}</option>
+          <option value="2022-2024_POST_REOPEN" selected>{{ ui.cw_post }}</option>
+        </select>
+      </label>
+    </div>
+    <div class="two-col-charts">
+      <div>
+        <h3 class="mini-title">{{ ui.e3_sup_title }}</h3>
+        <div id="chart-e3b" class="echart-box echart-sm"></div>
+      </div>
+      <div>
+        <h3 class="mini-title">{{ ui.e3_coast_title }}</h3>
+        <div id="chart-e3c" class="echart-box echart-sm"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Explorer 4: Econometric Robustness & LOO Stress-Tester -->
+  <section id="exp4" class="lab-card">
+    <div class="lab-head">
+      <span class="chapter-num">H9 &amp; H11</span>
+      <h2>{{ ui.e4_title }}</h2>
+      <p>{{ ui.e4_desc }}</p>
+    </div>
+    <div class="two-col-charts">
+      <div>
+        <h3 class="mini-title">{{ ui.e4_left_title }}</h3>
+        <div class="controls-bar controls-tight">
+          <label class="ctrl">
+            <span>{{ ui.iv_spec }}</span>
+            <select id="e4-iv-view">
+              <option value="PERIOD_FE_IV">{{ ui.iv_pfe }}</option>
+              <option value="TWFE_IV">{{ ui.iv_twfe }}</option>
+            </select>
+          </label>
+          <label class="ctrl">
+            <span>{{ ui.iv_regime }}</span>
+            <select id="e4-regime">
+              <option value="FULL_STACKED">{{ ui.r_full }}</option>
+              <option value="EX_2002_2007">{{ ui.r_exw1 }}</option>
+              <option value="ONLY_2019_2024">{{ ui.r_w2 }}</option>
+              <option value="EX_2007_2013">{{ ui.r_ex07 }}</option>
+              <option value="EX_2013_2019">{{ ui.r_ex13 }}</option>
+              <option value="EX_2019_2024">{{ ui.r_ex19 }}</option>
+              <option value="ANNUAL_EX_COVID">{{ ui.r_ann }}</option>
+              <option value="ANNUAL_EX_COVID_EX_WAVE1">{{ ui.r_ann_exw1 }}</option>
+            </select>
+          </label>
+        </div>
+        <div id="chart-e4a" class="echart-box echart-sm"></div>
+        <div id="chart-e4w" class="echart-box echart-xs"></div>
+      </div>
+      <div>
+        <h3 class="mini-title">{{ ui.e4_right_title }}</h3>
+        <div class="controls-bar controls-tight">
+          <label class="ctrl">
+            <span>{{ ui.hr_spec }}</span>
+            <select id="e4-hr"></select>
+          </label>
+        </div>
+        <div id="chart-e4b" class="echart-box echart-sm"></div>
+        <div id="e4-hr-box" class="info-banner"></div>
+      </div>
+    </div>
+    <p class="lab-note" id="e4-iv-note"></p>
+  </section>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script defer src="https://cdn.jsdelivr.net/npm/echarts@5.5.1/dist/echarts.min.js" crossorigin="anonymous"></script>
+{% endblock %}

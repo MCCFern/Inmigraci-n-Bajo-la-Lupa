@@ -23,3 +23,6 @@ build/
 .DS_Store
 Thumbs.db
 *.swp
+
+# Generated GitHub Pages static site output (built by CI / uv run python -m src.viz.build_web_site)
+site/

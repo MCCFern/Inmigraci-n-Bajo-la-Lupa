@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="{{ lang }}">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{{ page_title }} — {{ ui.brand }}</title>
+  <meta name="description" content="{{ ui.meta_desc }}" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;0,6..72,700;1,6..72,400&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous" />
+  <link rel="stylesheet" href="../assets/style.css" />
+</head>
+<body data-lang="{{ lang }}" data-page="{{ page_key }}" data-bundle-url="../data/web_bundle.json">
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="./index.html">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span>{{ ui.brand }}</span>
+      </a>
+      <nav class="main-nav" aria-label="{{ ui.nav_label }}">
+        <a href="./index.html" class="{{ 'active' if page_key == 'index' else '' }}">{{ ui.nav_synthesis }}</a>
+        <a href="./explorers.html" class="{{ 'active' if page_key == 'explorers' else '' }}">{{ ui.nav_explorers }}</a>
+        <a href="./phase1.html" class="{{ 'active' if page_key == 'phase1' else '' }}">{{ ui.nav_p1 }}</a>
+        <a href="./phase2.html" class="{{ 'active' if page_key == 'phase2' else '' }}">{{ ui.nav_p2 }}</a>
+        <a href="./phase3.html" class="{{ 'active' if page_key == 'phase3' else '' }}">{{ ui.nav_p3 }}</a>
+      </nav>
+      <div class="lang-switch" role="group" aria-label="Language">
+        <a href="../es/{{ page_file }}" data-set-lang="es" class="{{ 'active' if lang == 'es' else '' }}">ES</a>
+        <span class="lang-sep">|</span>
+        <a href="../en/{{ page_file }}" data-set-lang="en" class="{{ 'active' if lang == 'en' else '' }}">EN</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="main-content">
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>{{ ui.brand }}</strong> — {{ ui.footer_sub }}
+        <div class="footer-meta">{{ ui.footer_sources }}</div>
+      </div>
+      <div class="footer-links">
+        <a href="https://github.com/MCCFern/Inmigraci-n-Bajo-la-Lupa" target="_blank" rel="noopener">{{ ui.footer_repo }}</a>
+        <a href="../data/manifest.json" target="_blank" rel="noopener">{{ ui.footer_manifest }}</a>
+      </div>
+    </div>
+  </footer>
+
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+  {% block scripts %}{% endblock %}
+  <script type="module" src="../assets/app.js"></script>
+</body>
+</html>

@@ -5,6 +5,8 @@ description = "Empirical long-horizon analysis of immigration, demographics, and
 readme = "README.md"
 requires-python = ">=3.13"
 dependencies = [
+    "jinja2>=3.1.6",
+    "markdown-it-py>=4.4.0",
     "matplotlib>=3.10.0",
     "numpy>=2.2.0",
     "pandas>=2.2.3",

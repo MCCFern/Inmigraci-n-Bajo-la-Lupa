@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="hero">
+  <div class="container">
+    <div class="eyebrow">{{ ui.hero_eyebrow }}</div>
+    <h1 class="hero-title">{{ ui.hero_title }}</h1>
+    <p class="hero-subtitle">{{ ui.hero_subtitle }}</p>
+    <div class="hero-actions">
+      <a class="btn btn-primary" href="./explorers.html">{{ ui.hero_cta_lab }}</a>
+      <a class="btn btn-secondary" href="./phase1.html">{{ ui.hero_cta_read }}</a>
+    </div>
+
+    <div class="kpi-grid">
+      {% for kpi in kpis %}
+      <article class="kpi-card kpi-{{ kpi.tone }}">
+        <div class="kpi-value">{{ kpi.value }}</div>
+        <div class="kpi-label">{{ kpi.label }}</div>
+        <div class="kpi-sub">{{ kpi.sub }}</div>
+      </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="container chapter-strip">
+  <div class="chapter-grid">
+    <a class="chapter-card" href="./phase1.html">
+      <span class="chapter-num">{{ ui.c1_tag }}</span>
+      <h3>{{ ui.c1_title }}</h3>
+      <p>{{ ui.c1_desc }}</p>
+      <span class="chapter-link">{{ ui.read_chapter }} →</span>
+    </a>
+    <a class="chapter-card" href="./phase2.html">
+      <span class="chapter-num">{{ ui.c2_tag }}</span>
+      <h3>{{ ui.c2_title }}</h3>
+      <p>{{ ui.c2_desc }}</p>
+      <span class="chapter-link">{{ ui.read_chapter }} →</span>
+    </a>
+    <a class="chapter-card" href="./phase3.html">
+      <span class="chapter-num">{{ ui.c3_tag }}</span>
+      <h3>{{ ui.c3_title }}</h3>
+      <p>{{ ui.c3_desc }}</p>
+      <span class="chapter-link">{{ ui.read_chapter }} →</span>
+    </a>
+    <a class="chapter-card chapter-card-accent" href="./explorers.html">
+      <span class="chapter-num">{{ ui.lab_tag }}</span>
+      <h3>{{ ui.lab_title }}</h3>
+      <p>{{ ui.lab_desc }}</p>
+      <span class="chapter-link">{{ ui.open_lab }} →</span>
+    </a>
+  </div>
+</section>
+
+<article class="container prose-shell">
+  <div class="prose">
+    {{ body_html | safe }}
+  </div>
+</article>
+{% endblock %}
