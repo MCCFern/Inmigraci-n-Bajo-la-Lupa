@@ -128,6 +128,15 @@ $$\Delta \ln(\text{PIB}) = \Delta \ln(\text{Pob}) + \Delta \ln\left(\frac{\text{
 | **2.ª Ola post-reapertura (`2022–2025`)** | `+0,39 %` | `−0,14 %` | **`+0,53 pp`** | `+0,31 %` | `+0,08 pp` |
 
    La conclusión robusta a la periodización es que **el déficit relativo de crecimiento de la productividad por hora respecto a la Eurozona se ha estrechado drásticamente frente a la 1.ª Ola**, sin haber desaparecido en el tramo `2016–2025`. Asimismo, igualar tasas de crecimiento **mantiene intacta la brecha preexistente en niveles de productividad**, sin cerrarla.
+
+   **Conciliación institucional del año base (`España`, `CLV20` frente a referencias públicas):** Las distintas tasas de PIB y PIB per cápita citadas en el debate español obedecen a la ventana elegida y al rebote de reapertura `2021→2022` (`+5,25 %` logarítmico en PIB/hab.), no a contradicciones en las cuentas:
+
+   | Ventana base y referencia institucional | Nuestro PIB `CLV20` (Acum. / Log anual) | Nuestro PIB/hab. `CLV20` (Log/año) | Referencia publicada y nota de origen |
+   | :--- | :---: | :---: | :--- |
+   | **`2019–2025` (Base limpia pre-COVID, este estudio)** | `+10,03 %` / `+1,59 %` | **`+0,81 %`** | Cuota contable de población = **`49,4 %`** (identidad, no aporte causal). |
+   | **`2022–2025` (BBVA Research y Funcas)** | **`+8,87 %`** / `+2,83 %` | **`+1,75 %`** (`+1,77 %` TCAC) | Coincide con BBVA (`+1,8 %/año`, cuota `25 %–40 %` bajo brecha de prod. de `−19 %` a `−20 %`) y Funcas (`47 %` / `4,2 pp` del PIB acum., `8,94 %` implícito, midiendo trabajo extranjero y no población total). |
+   | **`2021→2025` (BdE *Informe Anual 2025*, jun. 2026)** | `+15,80 %` / **`+3,67 %`** | **`+2,63 %`** | Coincide con BdE (`+2,7 %/año` PIB/hab., `+0,5 pp` aporte inm.; `+1,7 pp` del PIB); el **`50,0 %`** del avance en 4 años proviene solo de `2021→2022`. |
+   | **`2021→2024` (BdE *BE 2025/T2 Art. 10*, Cuadrado y Regil 2025)** | `+12,88 %` / `+4,04 %` | **`+2,98 %`** | Coincide con BdE (`+2,9 %/año` `CLV15`, **`+0,4 pp` nacionalidad vs. `+0,7 pp` nacimiento**, confirmando nuestra brecha de `5,84 pp`; **`−0,1 / −0,2 pp`** prod./hora); **`58,8 %`** proviene solo de `2021→2022`. |
 2. **Sensibilidad del denominador poblacional en Portugal (medias anuales homogéneas `+1,16 %/año` vs. `+0,25 %/año`):** Comparando medias anuales en ambos casos (`2019` frente a `2025`), en España la población de Cuentas Nacionales `POP_NC` (`47,09 M → 49,36 M`) y la media demográfica `demo_gind AVG` (`47,12 M → 49,36 M`) apenas difieren en `3.142` personas en 2025 (`+0,81 %/año` frente a `+0,82 %/año` en PIB/cápita). En **Portugal**, en cambio, `POP_NC` (`10.354.450 → 10.804.160`) y `demo_gind AVG` (`10.354.446 → 11.405.627`) coincidían casi al habitante en 2019 (`−4`) pero divergen en **`+601.467` personas en 2025**, mediando una **ruptura metodológica (`flag = b`) en 2022** en `demo_gind`. Con `demo_gind AVG` como denominador alternativo, el crecimiento per cápita portugués 2019–2025 pasa del **`+1,16 %/año` oficial** al **`+0,25 %/año` (ejercicio de sensibilidad)**; reportamos ambas cifras por separado sin atribuir la discrepancia a un único mecanismo administrativo.
 3. **Precisión sobre `CLV20`, `PPS`, `Ocupados por habitante` y `Horas por ocupado`:**
    - `CLV20` mide volúmenes encadenados con año de referencia `2020 = 100` empleando ponderaciones de precios del año precedente actualizadas anualmente (no mantiene fija la estructura de precios de 2020 a lo largo de toda la serie).
@@ -158,7 +167,7 @@ Los mecanismos no controlados en Cuentas Nacionales agregadas limitan directamen
 | **Shock energético asimétrico** | La exposición industrial alemana al gas en 2022 debilita a Alemania como comparador directo no ajustado. |
 | **Rigidez de oferta de vivienda** | Los flujos se concentran allí donde ya crece el empleo y la oferta residencial es escasa. |
 | **Composición sectorial** | La productividad agregada cambia por reasignación de empleo entre ramas de distinta productividad media. |
-| **Formalización laboral** | El afloramiento o cambio administrativo de contratos eleva el empleo registrado sin variación equivalente en producción subyacente. |
+| **Formalización laboral** | El afloramiento o cambio administrativo de contratos eleva el empleo registrado sin variación equivalente en producción subyacente. Empíricamente, el **Banco de España (*Informe Anual 2025*, `Gráfico 1.29`, `RD 629/2022` de arraigo)** documenta un salto de autorizaciones iniciales de `35 mil/año` (`2014–2019`) a `~200 mil/año` (`2023–2024`), que elevó la afiliación formal en construcción y hostelería **sin cambios estadísticamente significativos en la `EPA`**. |
 
 ---
 

@@ -27,11 +27,13 @@ def test_phase4_site_builds_all_pages_assets_and_links(tmp_path: Path) -> None:
         "en/phase1.html",
         "en/phase2.html",
         "en/phase3.html",
+        "en/references.html",
         "es/index.html",
         "es/explorers.html",
         "es/phase1.html",
         "es/phase2.html",
         "es/phase3.html",
+        "es/references.html",
     ]
     for rel in expected_pages:
         p = out / rel
@@ -91,6 +93,37 @@ def test_web_bundle_strict_json_and_csv_reconciliation(tmp_path: Path) -> None:
         g_new = (es_p50["nom_f"] / ((1.0 - w) * es_p50["non_rent_f"] + w * es_p50["rent_new_f"]) - 1.0) * 100.0
         assert np.isclose(g_new - g_ex, float(ref[col]), atol=1e-4)
 
+    # Verify new Explorer 1 preset buttons and Explorer 3 benchmark/EFF controls exist
+    for lang in ("en", "es"):
+        exp_html = (out / f"{lang}/explorers.html").read_text(encoding="utf-8")
+        for token in (
+            'id="e1-presets"',
+            'data-e1-start="2021"',
+            'data-e1-end="2024"',
+            'id="e3-sup-window"',
+            'id="e3-sup-bench"',
+            'id="e3-eff-note"',
+        ):
+            assert token in exp_html, f"Missing '{token}' in {lang}/explorers.html"
+
+    # 3b. Explorer 3: Housing 4-yr & 5-yr ES benchmarks and top-9 5-yr fields match CSV
+    sup = pd.read_csv(PROCESSED_DIR / "summary_housing_supply_vs_demographics.csv")
+    es_sup = sup[sup["geo_code"] == "ES"].iloc[0]
+    b4 = bundle["supply_es_benchmark"]["w4"]
+    b5 = bundle["supply_es_benchmark"]["w5"]
+    assert np.isclose(b4["gap_comp"], float(es_sup["delta_hh_2021_2025"] - es_sup["cum_comp_total_2021_2024"]), atol=1e-4)
+    assert np.isclose(b5["gap_comp"], float(es_sup["delta_hh_2021_2026"] - es_sup["cum_comp_total_2021_2025"]), atol=1e-4)
+    assert np.isclose(b4["gap_comp"], 606_955.0, atol=1e-2)
+    assert np.isclose(b5["gap_comp"], 754_237.0, atol=1e-2)
+    assert np.isclose(b4["ratio_comp"], float(es_sup["comp_to_delta_hh_21_25"]), atol=1e-6)
+    assert np.isclose(b5["ratio_comp"], float(es_sup["comp_to_delta_hh_21_26"]), atol=1e-6)
+    avg_hh_w5 = (float(es_sup["households_2021_jan1"]) + float(es_sup["households_2026_jan1"])) / 2.0
+    assert np.isclose(b5["gap_pct_avg_hh"], (754_237.0 / avg_hh_w5) * 100.0, atol=1e-4)
+    assert len(bundle["supply_top9"]) == 9
+    for item in bundle["supply_top9"]:
+        for key in ("delta_hh_2021_2026", "cum_comp_total_2021_2025", "cum_tx_new_2021_2025"):
+            assert key in item and item[key] is not None, f"Missing {key} in supply_top9 item {item.get('geo_code')}"
+
     # 4. Explorer 4: IV weights sum to 100% & Wave 1 = 78.04%
     pfe_w = [r for r in bundle["iv_weights"] if r["fe_spec"] == "PERIOD_FE_IV"]
     assert np.isclose(sum(r["omega_weight_pct"] for r in pfe_w), 100.0, atol=1e-4)
@@ -119,7 +152,18 @@ def test_synthesis_and_rendered_html_free_of_retracted_claims(tmp_path: Path) ->
         "97% of the foreign-born",
         "no negative cross-sector wage-supply slope",
     ]
-    for rel in ("en/index.html", "es/index.html", "en/phase1.html", "es/phase1.html", "en/phase2.html", "es/phase2.html", "en/phase3.html", "es/phase3.html"):
+    for rel in (
+        "en/index.html",
+        "es/index.html",
+        "en/phase1.html",
+        "es/phase1.html",
+        "en/phase2.html",
+        "es/phase2.html",
+        "en/phase3.html",
+        "es/phase3.html",
+        "en/references.html",
+        "es/references.html",
+    ):
         txt = (out / rel).read_text(encoding="utf-8").lower()
         for bad in forbidden:
             assert bad not in txt, f"Found retracted phrase '{bad}' in {rel}"

@@ -147,8 +147,17 @@ if (PAGE === "explorers") {
     const e1PtDemo = document.getElementById("e1-pt-demo");
     const e1Warn = document.getElementById("e1-covid-warn");
     const e1Note = document.getElementById("e1-note");
+    const e1Presets = Array.from(document.querySelectorAll("#e1-presets .preset-chip"));
     const peerList = ["ES", "EA20", "EU27_2020", "IT", "DE", "FR", "PT"];
     const activePeers = new Set(["ES", "EA20", "EU27_2020", "IT", "DE", "FR", "PT"]);
+
+    e1Presets.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        e1Start.value = btn.dataset.e1Start;
+        e1End.value = btn.dataset.e1End;
+        renderE1();
+      });
+    });
 
     for (let y = 1995; y <= 2024; y++) {
       e1Start.add(new Option(String(y), String(y), y === 2019, y === 2019));
@@ -191,6 +200,46 @@ if (PAGE === "explorers") {
       const usePtDemo = e1PtDemo.checked;
       e1MetricWrap.hidden = mode !== "index";
       e1Warn.hidden = !(y0 === 2020 || y0 === 2021);
+      e1Presets.forEach((btn) => {
+        const match = Number(btn.dataset.e1Start) === y0 && Number(btn.dataset.e1End) === y1;
+        btn.classList.toggle("active", match);
+      });
+
+      const presetLabels = {
+        "2019-2025": { en: "Clean Pre-COVID baseline (this study)", es: "Base limpia Pre-COVID (este estudio)" },
+        "2022-2025": { en: "BBVA / Funcas post-reopening window", es: "Ventana posreapertura BBVA / Funcas" },
+        "2021-2025": { en: "BdE Informe Anual 2025 window (2022–25 avg. = 2021→25)", es: "Ventana BdE Informe Anual 2025 (media 2022–25 = 2021→25)" },
+        "2021-2024": { en: "BdE BE 2502 Art. 10 window (2022–24 avg. = 2021→24)", es: "Ventana BdE BE 2502 Art. 10 (media 2022–24 = 2021→24)" },
+      };
+      const es0 = getGeoRow("ES", y0);
+      const es1 = getGeoRow("ES", y1);
+      const es22 = getGeoRow("ES", 2022);
+      const yrsSpan = y1 - y0;
+      let reconSuffix = "";
+      if (es0 && es1 && es0.gdp_pc > 0 && es1.gdp_pc > 0 && es0.gdp_real > 0 && es1.gdp_real > 0) {
+        const gdpPcLog = (Math.log(es1.gdp_pc / es0.gdp_pc) / yrsSpan) * 100;
+        const gdpPcCagr = (Math.pow(es1.gdp_pc / es0.gdp_pc, 1 / yrsSpan) - 1) * 100;
+        const gdpCum = (es1.gdp_real / es0.gdp_real - 1) * 100;
+        const gdpLogTot = Math.log(es1.gdp_real / es0.gdp_real);
+        const popLogTot = Math.log(es1.pop / es0.pop);
+        const popShareTxt = Math.abs(gdpLogTot) > 1e-6 ? `${fmt((popLogTot / gdpLogTot) * 100, 1)}%` : "—";
+        const tag = presetLabels[`${y0}-${y1}`];
+        const tagStr = tag ? `[${tag[LANG]}] ` : "";
+        let reopenStr = "";
+        if (y0 === 2021 && y1 >= 2022 && es22 && es22.gdp_pc > 0) {
+          const dTotPc = Math.log(es1.gdp_pc / es0.gdp_pc);
+          const d2122Pc = Math.log(es22.gdp_pc / es0.gdp_pc);
+          if (Math.abs(dTotPc) > 1e-6) {
+            const sh = (d2122Pc / dTotPc) * 100;
+            reopenStr = LANG === "es"
+              ? ` · Rebote 2021→2022 = ${fmt(sh, 1)}% del avance acum. PIB/hab.`
+              : ` · 2021→2022 rebound = ${fmt(sh, 1)}% of cum. GDP/cap gain`;
+          }
+        }
+        reconSuffix = LANG === "es"
+          ? `${tagStr}ES (${y0}–${y1}): PIB/hab. ${fmt(gdpPcLog, 2, true)}%/año log (${fmt(gdpPcCagr, 2, true)}% TCAC) · PIB real acum. ${fmt(gdpCum, 2, true)}% · Peso contable pob. ${popShareTxt}${reopenStr}.`
+          : `${tagStr}ES (${y0}–${y1}): GDP/cap ${fmt(gdpPcLog, 2, true)}%/yr log (${fmt(gdpPcCagr, 2, true)}% CAGR) · Cum. real GDP ${fmt(gdpCum, 2, true)}% · Pop. log-share ${popShareTxt}${reopenStr}.`;
+      }
 
       const geos = peerList.filter((g) => activePeers.has(g));
       if (mode === "decomp") {
@@ -228,7 +277,9 @@ if (PAGE === "explorers") {
         }
         if (!(usePtDemo && y0 === 2019 && y1 === 2025 && activePeers.has("PT"))) {
           const esIdx = geos.indexOf("ES");
-          if (esIdx >= 0 && exactTot[esIdx] !== 0) {
+          if (reconSuffix) {
+            e1Note.textContent = reconSuffix + (LANG === "es" ? " (Identidad contable — no identifica causalidad.)" : " (Accounting identity — does not identify causality.)");
+          } else if (esIdx >= 0 && exactTot[esIdx] !== 0) {
             const share = (exactPop[esIdx] / exactTot[esIdx]) * 100;
             e1Note.textContent = LANG === "es"
               ? `España (${y0}–${y1}): Δln(PIB real) = ${fmt(exactTot[esIdx], 2, true)}%/año. La población representa contablemente el ${fmt(share, 1)}% — no identifica causalidad.`
@@ -286,8 +337,8 @@ if (PAGE === "explorers") {
           series,
         }, true);
         e1Note.textContent = LANG === "es"
-          ? `Índice base ${y0} = 100 (precios constantes encadenados CLV20 / cuentas nacionales Eurostat).`
-          : `Index base ${y0} = 100 (Eurostat chain-linked volumes CLV20 / national accounts).`;
+          ? `Índice base ${y0} = 100 (precios constantes encadenados CLV20 / cuentas nacionales Eurostat). ${reconSuffix}`
+          : `Index base ${y0} = 100 (Eurostat chain-linked volumes CLV20 / national accounts). ${reconSuffix}`;
       }
     }
 
@@ -381,6 +432,8 @@ if (PAGE === "explorers") {
     const e3Sort = document.getElementById("e3-sort");
     const e3Wedge = document.getElementById("e3-wedge-box");
     const e3Supply = document.getElementById("e3-supply");
+    const e3SupWin = document.getElementById("e3-sup-window");
+    const e3SupBench = document.getElementById("e3-sup-bench");
     const e3Coastal = document.getElementById("e3-coastal");
 
     function renderE3a() {
@@ -427,6 +480,14 @@ if (PAGE === "explorers") {
 
     function renderE3bc() {
       const supMode = e3Supply.value;
+      const wKey = e3SupWin ? e3SupWin.value : "w4";
+      const is5 = wKey === "w5";
+      const hhCol = is5 ? "delta_hh_2021_2026" : "delta_hh_2021_2025";
+      const supCol = supMode === "comp"
+        ? (is5 ? "cum_comp_total_2021_2025" : "cum_comp_total_2021_2024")
+        : (is5 ? "cum_tx_new_2021_2025" : "cum_tx_new_2021_2024");
+      const hhSpan = is5 ? "21–26" : "21–25";
+      const supSpan = is5 ? "21–25" : "21–24";
       const top = [...data.supply_top9].reverse();
       cE3b.setOption({
         tooltip: { trigger: "axis", axisPointer: { type: "shadow" } },
@@ -435,15 +496,39 @@ if (PAGE === "explorers") {
         xAxis: { type: "value", name: "k" },
         yAxis: { type: "category", data: top.map((r) => SHORT_CCAA[r.geo_code][LANG]) },
         series: [
-          { name: LANG === "es" ? "Nuevos hogares (21–25)" : "Net HH (21–25)", type: "bar", data: top.map((r) => Number((r.delta_hh_2021_2025 / 1000).toFixed(1))), itemStyle: { color: PALETTE.eu } },
+          { name: LANG === "es" ? `Nuevos hogares (${hhSpan})` : `Net HH (${hhSpan})`, type: "bar", data: top.map((r) => Number((r[hhCol] / 1000).toFixed(1))), itemStyle: { color: PALETTE.eu } },
           {
-            name: supMode === "comp" ? (LANG === "es" ? "Terminadas (21–24)" : "Completions (21–24)") : (LANG === "es" ? "Ventas nuevas (21–24)" : "New sales (21–24)"),
+            name: supMode === "comp"
+              ? (LANG === "es" ? `Terminadas (${supSpan})` : `Completions (${supSpan})`)
+              : (LANG === "es" ? `Ventas nuevas (${supSpan})` : `New sales (${supSpan})`),
             type: "bar",
-            data: top.map((r) => Number(((supMode === "comp" ? r.cum_comp_total_2021_2024 : r.cum_tx_new_2021_2024) / 1000).toFixed(1))),
+            data: top.map((r) => Number((r[supCol] / 1000).toFixed(1))),
             itemStyle: { color: supMode === "comp" ? PALETTE.spain : PALETTE.amber },
           },
         ],
       }, true);
+
+      if (e3SupBench && data.supply_es_benchmark && data.supply_es_benchmark[wKey]) {
+        const b = data.supply_es_benchmark[wKey];
+        const supVal = supMode === "comp" ? b.comp : b.tx_new;
+        const gapVal = supMode === "comp" ? b.gap_comp : b.gap_tx;
+        const ratioVal = supMode === "comp" ? b.ratio_comp : b.ratio_tx;
+        const supLbl = supMode === "comp"
+          ? (LANG === "es" ? "terminadas" : "completions")
+          : (LANG === "es" ? "compraventas nueva" : "new-home sales");
+        const benchRef = supMode === "comp"
+          ? (is5
+            ? (LANG === "es"
+              ? ` · Equivale al <strong>${fmt(b.gap_pct_avg_hh, 2)}%</strong> de hogares medios (alineado con BdE <em>IA 2025</em>: 750k / 3,9% y CaixaBank: &gt;730k).`
+              : ` · Equals <strong>${fmt(b.gap_pct_avg_hh, 2)}%</strong> of avg. HH (matches BdE <em>IA 2025</em>: 750k / 3.9% &amp; CaixaBank: &gt;730k).`)
+            : (LANG === "es"
+              ? ` · Equivale al <strong>${fmt(b.gap_pct_avg_hh, 2)}%</strong> de hogares medios (corte 2024 Fase 3; cambia a 5 años para comparar con BdE 750k).`
+              : ` · Equals <strong>${fmt(b.gap_pct_avg_hh, 2)}%</strong> of avg. HH (Phase 3 2024 cutoff; toggle 5-yr to match BdE 750k).`))
+          : "";
+        e3SupBench.innerHTML = LANG === "es"
+          ? `<strong>Total España (${is5 ? "5 años" : "4 años"}, hog. ${hhSpan} / oferta ${supSpan}):</strong> <strong>${fmt(b.delta_hh / 1000, 1)}k</strong> nuevos hogares − <strong>${fmt(supVal / 1000, 1)}k</strong> ${supLbl} = déficit de <strong>${fmt(gapVal / 1000, 1)}k</strong> (ratio <strong>${fmt(ratioVal, 3)}x</strong>)${benchRef}`
+          : `<strong>Spain total (${is5 ? "5-yr" : "4-yr"}, HH ${hhSpan} / supply ${supSpan}):</strong> <strong>${fmt(b.delta_hh / 1000, 1)}k</strong> net HH − <strong>${fmt(supVal / 1000, 1)}k</strong> ${supLbl} = shortfall of <strong>${fmt(gapVal / 1000, 1)}k</strong> (ratio <strong>${fmt(ratioVal, 3)}x</strong>)${benchRef}`;
+      }
 
       const cWin = e3Coastal.value;
       const cOrder = ["ES53", "ES70", "ES52", "ES62", "ES61", "ES"];
@@ -467,7 +552,7 @@ if (PAGE === "explorers") {
     }
 
     [e3Weight, e3Measure, e3Sort].forEach((el) => el.addEventListener("input", renderE3a));
-    [e3Supply, e3Coastal].forEach((el) => el.addEventListener("change", renderE3bc));
+    [e3Supply, e3SupWin, e3Coastal].filter(Boolean).forEach((el) => el.addEventListener("change", renderE3bc));
     renderE3a();
     renderE3bc();
 

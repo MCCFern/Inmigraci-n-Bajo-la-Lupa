@@ -128,6 +128,15 @@ $$\Delta \ln(\text{GDP}) = \Delta \ln(\text{Pop}) + \Delta \ln\left(\frac{\text{
 | **Wave 2 post-reopening (`2022–2025`)** | `+0.39%` | `−0.14%` | **`+0.53 pp`** | `+0.31%` | `+0.08 pp` |
 
    The robust finding is that **Spain's relative hourly productivity-growth shortfall vs. the Euro Area narrowed substantially compared with Wave 1**, rather than remaining permanently positive across every Wave 2 start year. Moreover, matching growth rates **preserves an existing productivity level gap** rather than closing it.
+
+   **Institutional Base-Year Reconciliation (`Spain`, `CLV20` vs. Public Benchmarks):** Different headline GDP and GDP-per-capita rates cited across Spanish institutions reflect window choice and the `2021→2022` reopening jump (`+5.25%` log GDP/cap) rather than conflicting underlying accounts:
+
+   | Base Window & Institutional Benchmark | Our `CLV20` GDP (Cum. / Log/yr) | Our `CLV20` GDP/cap (Log/yr) | Published Benchmark & Origin Note |
+   | :--- | :---: | :---: | :--- |
+   | **`2019–2025` (Clean pre-COVID, this study)** | `+10.03%` / `+1.59%` | **`+0.81%`** | Population log-share = **`49.4%`** (accounting identity, not causal output). |
+   | **`2022–2025` (BBVA Research & Funcas)** | **`+8.87%`** / `+2.83%` | **`+1.75%`** (`+1.77%` CAGR) | Matches BBVA (`+1.8%/yr`, `25%–40%` share under `−19%` to `−20%` prod. gap) and Funcas (`47%` / `4.2 pp` of cum. GDP, implied `8.94%`, measuring foreign-labor GDP contribution rather than total population share). |
+   | **`2021→2025` (BdE *Informe Anual 2025*, June 2026)** | `+15.80%` / **`+3.67%`** | **`+2.63%`** | Matches BdE (`+2.7%/yr` GDP/cap, `+0.5 pp` imm. contrib.; `+1.7 pp` of GDP); **`50.0%`** of 4-yr GDP/cap gain stems from `2021→2022` alone. |
+   | **`2021→2024` (BdE *BE 2025/T2 Art. 10*, Cuadrado & Regil 2025)** | `+12.88%` / `+4.04%` | **`+2.98%`** | Matches BdE (`+2.9%/yr` `CLV15`, **`+0.4 pp` citizenship vs. `+0.7 pp` country of birth**, confirming our `5.84 pp` origin gap; **`−0.1 / −0.2 pp`** hourly prod. contrib.); **`58.8%`** from `2021→2022` alone. |
 2. **Portugal Annual-Average Denominator Sensitivity (`+1.16%/yr` vs. `+0.25%/yr`):** Comparing annual-average populations consistently (`2019` vs. `2025`), Spain's National Accounts `POP_NC` (`47.09M → 49.36M`) and demographic `demo_gind AVG` (`47.12M → 49.36M`) differ by just `3,142` persons in 2025 (`+0.81%/yr` vs. `+0.82%/yr` real GDP/capita). For **Portugal**, `POP_NC` (`10,354,450 → 10,804,160`) and `demo_gind AVG` (`10,354,446 → 11,405,627`) matched to 4 persons in 2019 (`−4`) before diverging by **`+601,467` persons in 2025** following a **2022 structural break (`flag = b`)** in `demo_gind`. Deflating Portugal's real GDP by `demo_gind AVG` reduces 2019–2025 annualized real GDP per capita growth from **`+1.16%/yr` (official National Accounts)** to **`+0.25%/yr` (denominator sensitivity)**; Phase 1 reports both without attributing the unbenchmarked break to a single administrative source.
 3. **Volume, Spatial Price, and Employment Definitions (`CLV20`, `PPS`, `Emp/Pop`, `Hours/Emp`):**
    - `CLV20` measures chain-linked volumes referenced to `2020 = 100` using annually updated previous-year price weights (not fixed 2020 price structures throughout 1995–2025).
@@ -158,7 +167,7 @@ Aggregate National Accounts cannot separate immigration's causal impact from six
 | **Energy-shock asymmetry** | Germany's manufacturing exposure to the 2022 gas shock weakens it as an unadjusted macro comparator. |
 | **Housing-supply inelasticity** | Inflows concentrate in booming urban labor markets where housing supply is already rigid. |
 | **Sectoral reallocation** | Aggregate output per hour shifts mechanically when employment reallocates across high- and low-productivity industries. |
-| **Labor formalization** | Administrative regularization and contract changes alter recorded `EMP_DC` and `Hours/Emp` relative to underlying informal output. |
+| **Labor formalization** | Administrative regularization and contract changes alter recorded `EMP_DC` and `Hours/Emp` relative to underlying informal output. Empirically, **Banco de España *Informe Anual 2025* (`Gráfico 1.29`, `RD 629/2022` *arraigo*)** documents initial authorizations jumping from `35k/yr` (`2014–2019`) to `~200k/yr` (`2023–2024`), lifting formal Social Security affiliation in construction and hospitality with **no statistically significant change in `EPA`**. |
 
 ---
 

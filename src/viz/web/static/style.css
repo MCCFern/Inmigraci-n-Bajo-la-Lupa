@@ -484,6 +484,35 @@ body {
 }
 .ctrl-slider { min-width: 210px; }
 
+.preset-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem;
+  margin-bottom: 0.7rem;
+}
+.preset-label {
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  margin-right: 0.2rem;
+}
+.preset-chip {
+  font-size: 0.78rem;
+  font-weight: 600;
+  padding: 0.28rem 0.65rem;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: #FFFFFF;
+  color: var(--navy);
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+.preset-chip:hover { border-color: var(--spain); color: var(--spain); }
+.preset-chip.active { background: var(--spain); border-color: var(--spain); color: #FFFFFF; }
+
 .peer-chips {
   display: flex;
   flex-wrap: wrap;

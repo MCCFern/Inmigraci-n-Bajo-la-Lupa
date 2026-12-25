@@ -24,6 +24,7 @@
         <a href="./phase1.html" class="{{ 'active' if page_key == 'phase1' else '' }}">{{ ui.nav_p1 }}</a>
         <a href="./phase2.html" class="{{ 'active' if page_key == 'phase2' else '' }}">{{ ui.nav_p2 }}</a>
         <a href="./phase3.html" class="{{ 'active' if page_key == 'phase3' else '' }}">{{ ui.nav_p3 }}</a>
+        <a href="./references.html" class="{{ 'active' if page_key == 'references' else '' }}">{{ ui.nav_refs }}</a>
       </nav>
       <div class="lang-switch" role="group" aria-label="Language">
         <a href="../es/{{ page_file }}" data-set-lang="es" class="{{ 'active' if lang == 'es' else '' }}">ES</a>
@@ -44,6 +45,7 @@
         <div class="footer-meta">{{ ui.footer_sources }}</div>
       </div>
       <div class="footer-links">
+        <a href="./references.html">{{ ui.nav_refs }}</a>
         <a href="https://github.com/MCCFern/Inmigraci-n-Bajo-la-Lupa" target="_blank" rel="noopener">{{ ui.footer_repo }}</a>
         <a href="../data/manifest.json" target="_blank" rel="noopener">{{ ui.footer_manifest }}</a>
       </div>

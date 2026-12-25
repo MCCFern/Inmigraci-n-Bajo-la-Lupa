@@ -56,6 +56,12 @@ CHAPTER_DEFS: list[dict[str, Any]] = [
         "md": {"en": "03_regional_housing_panel.md", "es": "03_panel_regional_vivienda.md"},
         "badge": {"en": "Phase 3 · Regions, Housing & Panel IV (H8–H11)", "es": "Fase 3 · Regiones, Vivienda y Panel MC2E (H8–H11)"},
     },
+    {
+        "key": "references",
+        "file": "references.html",
+        "md": {"en": "04_references_literature.md", "es": "04_referencias_literatura.md"},
+        "badge": {"en": "Appendix · Literature & Official Sources", "es": "Apéndice · Literatura y Fuentes Oficiales"},
+    },
 ]
 
 UI_STRINGS: dict[str, dict[str, str]] = {
@@ -68,6 +74,8 @@ UI_STRINGS: dict[str, dict[str, str]] = {
         "nav_p1": "Phase 1",
         "nav_p2": "Phase 2",
         "nav_p3": "Phase 3",
+        "nav_refs": "References",
+        "c4_title": "References & Literature",
         "toc_title": "On This Page",
         "prev_label": "Previous",
         "next_label": "Next",
@@ -111,6 +119,11 @@ UI_STRINGS: dict[str, dict[str, str]] = {
         "m_pop": "Total population (National Accounts)",
         "pt_demo_toggle": "Use demo_gind AVG sensitivity for Portugal (2022 break b)",
         "covid_warn": "COVID-19 base-year warning: Starting in 2020 or 2021 captures post-lockdown rebound and inflates annualized growth rates substantially. Prefer 2019 as clean pre-pandemic baseline.",
+        "e1_presets_label": "Benchmark windows:",
+        "e1_p_clean": "Clean Pre-COVID (2019–25)",
+        "e1_p_bbva": "BBVA / Funcas (2022–25)",
+        "e1_p_bde25": "BdE IA 2025 (2021–25)",
+        "e1_p_bde24": "BdE BE 2502 (2021–24)",
         "e2_title": "Sectoral Shift-Share & Euro-Area Catch-Up Explorer",
         "e2_desc": "Compare Spain vs. Euro Area (ex-real-estate NACE L) across three shift-share conventions, alongside industry-level Wave 1 drag and Wave 2 productivity.",
         "estimator": "Estimator",
@@ -131,8 +144,12 @@ UI_STRINGS: dict[str, dict[str, str]] = {
         "sort_new": "New-lease modeled change",
         "sort_penalty": "Incremental rent penalty",
         "supply_metric": "Supply measure",
-        "sup_comp": "ISTAC/MIVAU Physical Completions (0.38x ES)",
-        "sup_tx": "INE 6155 New-Home Sales (0.48x ES)",
+        "sup_comp": "ISTAC/MIVAU Physical Completions",
+        "sup_tx": "INE 6155 New-Home Sales",
+        "supply_window": "Accounting window",
+        "sup_w4": "4-yr (2021–24/25 · 607k gap)",
+        "sup_w5": "5-yr (2021–25/26 · 754k vs. BdE 750k)",
+        "e3_eff_note": "Recent-tenant benchmark (BdE Informe Anual 2025, Recuadro 2.3 / EFF 2022–2024): 51.0% of households signing a lease in the prior 3 years sit in the bottom 40% of household income, 53.4% are foreign-born, and 75% of renter households cite liquidity/credit barriers to buying—indicating that this stylized EAES P50 scenario is a conservative floor for actual recent tenants.",
         "coastal_window": "Reallocation window",
         "cw_headline": "Headline 2019–2024 (incl. 2020)",
         "cw_lock": "2019→2020 Lockdown Alone",
@@ -171,6 +188,8 @@ UI_STRINGS: dict[str, dict[str, str]] = {
         "nav_p1": "Fase 1",
         "nav_p2": "Fase 2",
         "nav_p3": "Fase 3",
+        "nav_refs": "Referencias",
+        "c4_title": "Referencias y Literatura",
         "toc_title": "En esta página",
         "prev_label": "Anterior",
         "next_label": "Siguiente",
@@ -214,6 +233,11 @@ UI_STRINGS: dict[str, dict[str, str]] = {
         "m_pop": "Población total (Contabilidad Nacional)",
         "pt_demo_toggle": "Usar sensibilidad demo_gind media en Portugal (ruptura 2022 b)",
         "covid_warn": "Aviso de año base COVID-19: Empezar en 2020 o 2021 captura el rebote tras el confinamiento e infla artificialmente las tasas anualizadas. Usa 2019 como base limpia.",
+        "e1_presets_label": "Ventanas de referencia:",
+        "e1_p_clean": "Pre-COVID limpia (2019–25)",
+        "e1_p_bbva": "BBVA / Funcas (2022–25)",
+        "e1_p_bde25": "BdE IA 2025 (2021–25)",
+        "e1_p_bde24": "BdE BE 2502 (2021–24)",
         "e2_title": "Explorador Shift-Share Sectorial y Convergencia UE",
         "e2_desc": "Compara España frente a la Eurozona (sin inmobiliarias NACE L) bajo tres estimadores, junto al arrastre de la Ola 1 y la productividad reciente por sector.",
         "estimator": "Estimador",
@@ -234,8 +258,12 @@ UI_STRINGS: dict[str, dict[str, str]] = {
         "sort_new": "Cambio modelizado (nuevos)",
         "sort_penalty": "Penalización adicional de alquiler",
         "supply_metric": "Indicador de oferta",
-        "sup_comp": "Vivienda terminada ISTAC/MIVAU (0,38x ES)",
-        "sup_tx": "Compraventas obra nueva INE 6155 (0,48x ES)",
+        "sup_comp": "Viviendas terminadas ISTAC/MIVAU",
+        "sup_tx": "Compraventas nueva INE 6155",
+        "supply_window": "Ventana contable",
+        "sup_w4": "4 años (2021–24/25 · 607k)",
+        "sup_w5": "5 años (2021–25/26 · 754k vs. BdE 750k)",
+        "e3_eff_note": "Referencia de inquilinos recientes (BdE Informe Anual 2025, Recuadro 2.3 / EFF 2022–2024): el 51,0% de los hogares que firmaron un alquiler en los 3 años previos se sitúa en el 40% inferior de renta, el 53,4% es nacido en el extranjero y el 75% de los inquilinos cita barreras financieras para comprar; el escenario estilizado sobre la EAES P50 constituye así un suelo conservador para los inquilinos recientes reales.",
         "coastal_window": "Ventana de reasignación",
         "cw_headline": "Titular 2019–2024 (incl. 2020)",
         "cw_lock": "Solo confinamiento 2019→2020",
@@ -480,10 +508,44 @@ def build_web_bundle() -> tuple[dict[str, Any], dict[str, str]]:
                 "geo_code", "region_name_en", "region_name_es",
                 "delta_hh_2021_2025", "cum_comp_total_2021_2024", "comp_to_delta_hh_21_25",
                 "cum_tx_new_2021_2024", "new_tx_to_delta_hh_21_25",
+                "delta_hh_2021_2026", "cum_comp_total_2021_2025", "comp_to_delta_hh_21_26",
+                "cum_tx_new_2021_2025", "new_tx_to_delta_hh_21_26",
             ]
         ]
         .to_dict(orient="records")
     )
+    es_sup = sup[sup["geo_code"] == "ES"].iloc[0]
+    hh_21 = float(es_sup["households_2021_jan1"])
+    hh_25 = float(es_sup["households_2025_jan1"])
+    hh_26 = float(es_sup["households_2026_jan1"])
+    d_hh_w4 = float(es_sup["delta_hh_2021_2025"])
+    comp_w4 = float(es_sup["cum_comp_total_2021_2024"])
+    tx_w4 = float(es_sup["cum_tx_new_2021_2024"])
+    d_hh_w5 = float(es_sup["delta_hh_2021_2026"])
+    comp_w5 = float(es_sup["cum_comp_total_2021_2025"])
+    tx_w5 = float(es_sup["cum_tx_new_2021_2025"])
+    supply_es_benchmark = {
+        "w4": {
+            "delta_hh": d_hh_w4,
+            "comp": comp_w4,
+            "gap_comp": d_hh_w4 - comp_w4,
+            "ratio_comp": float(es_sup["comp_to_delta_hh_21_25"]),
+            "gap_pct_avg_hh": ((d_hh_w4 - comp_w4) / ((hh_21 + hh_25) / 2.0)) * 100.0,
+            "tx_new": tx_w4,
+            "gap_tx": d_hh_w4 - tx_w4,
+            "ratio_tx": float(es_sup["new_tx_to_delta_hh_21_25"]),
+        },
+        "w5": {
+            "delta_hh": d_hh_w5,
+            "comp": comp_w5,
+            "gap_comp": d_hh_w5 - comp_w5,
+            "ratio_comp": float(es_sup["comp_to_delta_hh_21_26"]),
+            "gap_pct_avg_hh": ((d_hh_w5 - comp_w5) / ((hh_21 + hh_26) / 2.0)) * 100.0,
+            "tx_new": tx_w5,
+            "gap_tx": d_hh_w5 - tx_w5,
+            "ratio_tx": float(es_sup["new_tx_to_delta_hh_21_26"]),
+        },
+    }
     ss_reg = pd.read_csv(PROCESSED_DIR / "summary_regional_sectoral_shift_share.csv")
     coastal_geos = ["ES53", "ES70", "ES52", "ES62", "ES61", "ES"]
     coastal_ss = ss_reg[
@@ -513,6 +575,7 @@ def build_web_bundle() -> tuple[dict[str, Any], dict[str, str]]:
         "industries": ind_merged,
         "lease_factors": lease_rows,
         "supply_top9": sup_top,
+        "supply_es_benchmark": supply_es_benchmark,
         "coastal_ss": coastal_ss,
         "iv_stacked": iv_stacked,
         "iv_weights": iv_weights,
@@ -619,6 +682,7 @@ def build_site(out_dir: Path = DEFAULT_OUT_DIR) -> Path:
                     "phase1": ui["c1_title"],
                     "phase2": ui["c2_title"],
                     "phase3": ui["c3_title"],
+                    "references": ui["c4_title"],
                     "index": ui["nav_synthesis"],
                 }
                 html = env.get_template("chapter.html").render(
@@ -645,9 +709,10 @@ def build_site(out_dir: Path = DEFAULT_OUT_DIR) -> Path:
         )
         (lang_dir / "explorers.html").write_text(exp_html, encoding="utf-8")
 
+    total_pages = 1 + 2 * (len(CHAPTER_DEFS) + 1)
     print(
         f"[Web] Built bilingual site at {out_dir} | bundle={manifest['bundle_bytes']:,} bytes | "
-        f"pages=10 | source CSVs={len(hashes)}"
+        f"pages={total_pages} | source CSVs={len(hashes)}"
     )
     return out_dir
 
